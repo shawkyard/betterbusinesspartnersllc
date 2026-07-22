@@ -1,0 +1,20 @@
+CREATE TABLE `samplePages` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`pageSlug` varchar(128) NOT NULL,
+	`businessName` varchar(255) NOT NULL,
+	`businessUrl` varchar(512),
+	`businessType` varchar(255),
+	`targetAudience` varchar(255) NOT NULL,
+	`audienceDescription` text,
+	`primaryColor` varchar(16) DEFAULT '#F97316',
+	`secondaryColor` varchar(16) DEFAULT '#1a1a2e',
+	`pageHtml` text NOT NULL,
+	`seoData` text,
+	`siteStrategy` text,
+	`campaignStrategy` text,
+	`email` varchar(320),
+	`viewCount` int NOT NULL DEFAULT 0,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	CONSTRAINT `samplePages_id` PRIMARY KEY(`id`),
+	CONSTRAINT `samplePages_pageSlug_unique` UNIQUE(`pageSlug`)
+);

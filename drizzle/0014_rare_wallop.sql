@@ -1,0 +1,23 @@
+CREATE TABLE `presentations` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`userId` int,
+	`title` varchar(255) NOT NULL,
+	`topic` text NOT NULL,
+	`format` varchar(32) NOT NULL DEFAULT 'presentation',
+	`themeId` varchar(64) NOT NULL,
+	`themeName` varchar(128),
+	`slideCount` int,
+	`audience` varchar(255),
+	`tone` varchar(64),
+	`gammaGenerationId` varchar(128),
+	`gammaId` varchar(128),
+	`gammaUrl` text,
+	`exportUrl` text,
+	`exportFormat` varchar(16) DEFAULT 'pptx',
+	`status` varchar(32) NOT NULL DEFAULT 'pending',
+	`errorMessage` text,
+	`tier` enum('free','pro') NOT NULL DEFAULT 'free',
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `presentations_id` PRIMARY KEY(`id`)
+);

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://betterbusinesspartnersllc.com/sitemap.xml
+
+# Block crawling of internal API paths (none currently, but future-proofing)
+Disallow: /api/

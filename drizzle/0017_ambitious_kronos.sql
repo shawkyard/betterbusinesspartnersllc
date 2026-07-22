@@ -1,0 +1,1 @@
+ALTER TABLE `investorDocuments` ADD `sortOrder` int DEFAULT 99 NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TABLE `referralPartners` ADD `payoutMethod` enum('stripe_connect','ach','wise','paypal') DEFAULT 'stripe_connect' NOT NULL;

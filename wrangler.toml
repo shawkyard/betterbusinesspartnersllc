@@ -1,0 +1,17 @@
+name = "betterbusinesspartnersllc"
+type = "javascript"
+account_id = ""
+workers_dev = true
+route = ""
+zone_id = ""
+
+[env.production]
+vars = { ENVIRONMENT = "production" }
+
+[build]
+command = "npm run build"
+cwd = "./"
+watch_paths = []
+
+[build.upload]
+format = "service-worker"

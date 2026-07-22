@@ -1,0 +1,1 @@
+ALTER TABLE `socialMediaAnalytics` MODIFY COLUMN `engagementRate` varchar(10) NOT NULL DEFAULT '0.0';

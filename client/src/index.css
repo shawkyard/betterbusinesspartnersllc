@@ -1,0 +1,1255 @@
+/* ============================================================
+   Better Business Partners LLC — Global Styles
+   Design: BBP Premium — cinematic dark hero, alternating dark/light sections,
+   orange gradient CTAs, exact brand tokens from live site.
+   Primary accent: #F97316 (orange) → gradient to #ea580c
+   Dark hero: linear-gradient(160deg, #0a0a14 0%, #0f1a2e 55%, #1a0a05 100%)
+   Dark sections: #111827, #0d0d1a, #0f1a2e
+   Light sections: #F9FAFB, #ffffff
+   Font: Plus Jakarta Sans
+   ============================================================ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Light theme — GPS365 off-white */
+  --background: oklch(0.98 0.002 265);
+  --foreground: oklch(0.12 0.01 265);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.12 0.01 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.12 0.01 265);
+  --primary: oklch(0.65 0.2 40);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95 0.005 265);
+  --secondary-foreground: oklch(0.2 0.01 265);
+  --muted: oklch(0.95 0.005 265);
+  --muted-foreground: oklch(0.5 0.01 265);
+  --accent: oklch(0.95 0.005 265);
+  --accent-foreground: oklch(0.12 0.01 265);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.88 0.005 265);
+  --input: oklch(0.95 0.005 265);
+  --ring: oklch(0.65 0.2 40);
+  --chart-1: oklch(0.65 0.2 40);
+  --chart-2: oklch(0.6 0.18 200);
+  --chart-3: oklch(0.65 0.18 150);
+  --chart-4: oklch(0.7 0.18 280);
+  --chart-5: oklch(0.65 0.18 320);
+  --sidebar: oklch(0.98 0.002 265);
+  --sidebar-foreground: oklch(0.12 0.01 265);
+  --sidebar-primary: oklch(0.65 0.2 40);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.95 0.005 265);
+  --sidebar-accent-foreground: oklch(0.12 0.01 265);
+  --sidebar-border: oklch(0.88 0.005 265);
+  --sidebar-ring: oklch(0.65 0.2 40);
+}
+
+@keyframes red-flag-blink {
+  0%, 49% { opacity: 1; text-shadow: 0 0 8px #ff0000, 0 0 20px #ff0000, 0 0 40px #ff4444; color: #ff2222; }
+  50%, 100% { opacity: 0.15; text-shadow: none; color: #ff2222; }
+}
+
+@keyframes red-flag-icon-blink {
+  0%, 49% { opacity: 1; filter: drop-shadow(0 0 6px #ff0000) drop-shadow(0 0 12px #ff4444); }
+  50%, 100% { opacity: 0.2; filter: none; }
+}
+
+@keyframes red-flag-bg-pulse {
+  0%, 100% { background: rgba(255,0,0,0.18); box-shadow: 0 0 0 0 rgba(255,0,0,0.6), inset 0 0 8px rgba(255,0,0,0.3); }
+  50% { background: rgba(255,0,0,0.08); box-shadow: 0 0 0 6px rgba(255,0,0,0), inset 0 0 0 rgba(255,0,0,0); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.65); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  70% { transform: scale(2.2); opacity: 0; }
+  100% { transform: scale(0.8); opacity: 0; }
+}
+
+@keyframes slide-in-right {
+  0% { opacity: 0; transform: translateX(16px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* Mobile-overflow guard: prevent any decorative blob, fixed-width image, or
+   * negative-margin gradient from creating horizontal scroll — which on iOS
+   * Safari makes the browser zoom out and render the page off-center to the
+   * left with a white margin on the right. Apply at html + body + root for
+   * defence in depth. `overflow-x: clip` is preferred over `hidden` because
+   * it preserves `position: sticky` ancestors. */
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #e8e6e1;
+    color: #111827;
+  }
+  #root {
+    /* Full width on all screens — no artificial narrowing */
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: clip;
+    margin: 0 auto;
+    background: #f8f7f4;
+    min-height: 100vh;
+    position: relative;
+    /* No border by default (mobile) */
+    box-shadow: none;
+    border-left: none;
+    border-right: none;
+  }
+  /* Tablet: subtle side shadow only */
+  @media (min-width: 768px) {
+    #root {
+      box-shadow: -1px 0 0 0 rgba(0,0,0,0.06), 1px 0 0 0 rgba(0,0,0,0.06);
+    }
+  }
+  /* Large desktop (1600px+): show the frame border + outer glow */
+  @media (min-width: 1600px) {
+    #root {
+      max-width: 1560px;
+      box-shadow:
+        -1px 0 0 0 rgba(0,0,0,0.10),
+        1px 0 0 0 rgba(0,0,0,0.10),
+        -2px 0 30px rgba(0,0,0,0.05),
+        2px 0 30px rgba(0,0,0,0.05);
+    }
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* ── Container ───────────────────────────────────────── */
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @media (min-width: 640px) {
+    .container { padding-left: 2rem; padding-right: 2rem; }
+  }
+  @media (min-width: 1024px) {
+    .container { padding-left: 2.5rem; padding-right: 2.5rem; max-width: 1200px; }
+  }
+
+  .flex { min-height: 0; min-width: 0; }
+
+  /* ── Typography — GPS365 style: bold, dark, impact ──── */
+  .ht-headline-xl {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    color: #111827;
+  }
+  .ht-headline-lg {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.875rem, 3.5vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: #111827;
+  }
+  .ht-headline-md {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #111827;
+  }
+  .ht-body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 400;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: #4B5563;
+  }
+  .ht-body-lg {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 400;
+    font-size: 1.1875rem;
+    line-height: 1.65;
+    color: #4B5563;
+  }
+  .ht-label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #F97316;
+  }
+  /* Orange accent word inside headlines */
+  .accent-orange {
+    color: #F97316;
+    font-style: italic;
+  }
+  /* Navy accent word */
+  .accent-navy {
+    color: #111827;
+  }
+
+  /* ── Buttons — GPS365 style: bold, rounded, orange ──── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    border-radius: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    background: linear-gradient(135deg, #F97316, #ea580c);
+    color: white;
+    border: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: rgba(249, 115, 22, 0.42) 0px 4px 18px;
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #fb923c, #F97316);
+    transform: translateY(-2px);
+    box-shadow: rgba(249, 115, 22, 0.55) 0px 8px 28px;
+  }
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+  .btn-orange {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    border-radius: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    background: linear-gradient(135deg, #F97316, #ea580c);
+    color: white;
+    border: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: rgba(249, 115, 22, 0.42) 0px 4px 18px;
+  }
+  .btn-orange:hover {
+    background: linear-gradient(135deg, #fb923c, #F97316);
+    transform: translateY(-2px);
+    box-shadow: rgba(249, 115, 22, 0.55) 0px 8px 28px;
+  }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    border-radius: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-outline:hover {
+    border-color: rgba(249,115,22,0.5);
+    color: white;
+    background: rgba(249,115,22,0.08);
+  }
+  /* Light outline variant for light sections */
+  .btn-outline-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    border-radius: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    background: transparent;
+    color: #111827;
+    border: 1.5px solid #D1D5DB;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-outline-dark:hover {
+    border-color: #F97316;
+    color: #F97316;
+    background: rgba(249,115,22,0.04);
+  }
+  .btn-navy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    border-radius: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    background: #0f1a2e;
+    color: white;
+    border: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(15,26,46,0.4);
+  }
+  .btn-navy:hover {
+    background: #1a2d4a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(15,26,46,0.5);
+  }
+
+  /* ── BBP Feature Cards (light section) ──────────────── */
+  .ht-card {
+    background: white;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .ht-card:hover {
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    transform: translateY(-3px);
+    border-color: rgba(249,115,22,0.3);
+  }
+  /* BBP Feature Cards (dark section) */
+  .ht-card-dark {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: all 0.25s ease;
+  }
+  .ht-card-dark:hover {
+    border-color: rgba(249,115,22,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+
+  /* Pastel card color variants (kept for backward compat) */
+  .notion-card {
+    border-radius: 1rem;
+    padding: 2rem;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .notion-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  }
+  .card-orange  { background: #FFF7ED; border: 1.5px solid #FED7AA; }
+  .card-blue    { background: #EFF6FF; border: 1.5px solid #BFDBFE; }
+  .card-green   { background: #F0FDF4; border: 1.5px solid #BBF7D0; }
+  .card-yellow  { background: #FEFCE8; border: 1.5px solid #FEF08A; }
+  .card-purple  { background: #FAF5FF; border: 1.5px solid #DDD6FE; }
+  .card-pink    { background: #FFF1F2; border: 1.5px solid #FECDD3; }
+  .card-teal    { background: #F0FDFA; border: 1.5px solid #99F6E4; }
+  .card-indigo  { background: #EEF2FF; border: 1.5px solid #C7D2FE; }
+  .card-dark    { background: #111827; color: white; }
+
+  /* ── Section wrappers ────────────────────────────────── */
+  .ht-section {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+  @media (min-width: 768px) {
+    .ht-section { padding-top: 7rem; padding-bottom: 7rem; }
+  }
+  /* Alternate section background — BBP light gray */
+  .section-alt {
+    background: #F9FAFB;
+  }
+  /* Dark section — BBP dark navy */
+  .section-dark {
+    background: #111827;
+    color: white;
+  }
+  /* Darkest section */
+  .section-darkest {
+    background: #0d0d1a;
+    color: white;
+  }
+  /* Dark navy section */
+  .section-navy {
+    background: #0f1a2e;
+    color: white;
+  }
+  /* Hero gradient section */
+  .section-hero {
+    background: linear-gradient(160deg, #0a0a14 0%, #0f1a2e 55%, #1a0a05 100%);
+    color: white;
+  }
+  /* CTA gradient section */
+  .section-cta {
+    background: linear-gradient(135deg, #0f1a2e 0%, #1a0a05 100%);
+    color: white;
+  }
+  /* White section */
+  .section-white {
+    background: #ffffff;
+  }
+  /* Warm cream section — kept for backward compat */
+  .section-cream {
+    background: #F9FAFB;
+  }
+
+  /* ── Dividers ────────────────────────────────────────── */
+  .ht-divider {
+    width: 100%;
+    height: 1px;
+    background: #E5E7EB;
+  }
+  .section-border-top {
+    border-top: 1px solid #E5E7EB;
+  }
+
+  /* ── Stat number — GPS365 bold orange/navy ───────────── */
+  .stat-number {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #F97316;
+  }
+  .stat-number-navy {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #111827;
+  }
+
+  /* ── Step number badge ───────────────────────────────── */
+  .step-badge {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: #F97316;
+    color: white;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ── Tag / badge ─────────────────────────────────────── */
+  .ht-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.875rem;
+    border-radius: 9999px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: #FFF7ED;
+    color: #F97316;
+    border: 1px solid #FED7AA;
+  }
+  .ht-tag-green {
+    background: #F0FDF4;
+    color: #16A34A;
+    border-color: #BBF7D0;
+  }
+  .ht-tag-blue {
+    background: #EFF6FF;
+    color: #2563EB;
+    border-color: #BFDBFE;
+  }
+  .ht-tag-navy {
+    background: #EEF2FF;
+    color: #111827;
+    border-color: #C7D2FE;
+  }
+  .ht-tag-purple {
+    background: #FAF5FF;
+    color: #7C3AED;
+    border-color: #DDD6FE;
+  }
+
+  /* ── Status badges ───────────────────────────────────── */
+  .badge-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: #F0FDF4;
+    color: #16A34A;
+    border: 1px solid #BBF7D0;
+  }
+  .badge-dev {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: #FEFCE8;
+    color: #CA8A04;
+    border: 1px solid #FEF08A;
+  }
+  .badge-soon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: #FAF5FF;
+    color: #7C3AED;
+    border: 1px solid #DDD6FE;
+  }
+
+  /* ── Live pulse dot ──────────────────────────────────── */
+  .dot-live {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #16A34A;
+    box-shadow: 0 0 0 0 rgba(22,163,74,0.4);
+    animation: pulse-green 2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse-green {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(22,163,74,0.4); }
+    50% { box-shadow: 0 0 0 5px rgba(22,163,74,0); }
+  }
+
+  /* ── Filter pills ────────────────────────────────────── */
+  .filter-pill {
+    padding: 0.4rem 1rem;
+    border-radius: 9999px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    background: white;
+    color: #6B7280;
+    border: 1.5px solid #E5E7EB;
+    transition: all 0.15s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .filter-pill:hover {
+    border-color: #F97316;
+    color: #F97316;
+    background: #FFF7ED;
+  }
+  .filter-pill.active {
+    background: #F97316;
+    color: white;
+    border-color: #F97316;
+  }
+
+  /* ── Scroll animation ────────────────────────────────── */
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Arrow button ────────────────────────────────────── */
+  .arrow-btn {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: rgba(249,115,22,0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+    flex-shrink: 0;
+  }
+  .arrow-btn:hover {
+    background: rgba(249,115,22,0.2);
+  }
+
+  /* ── Input / form ────────────────────────────────────── */
+  .ht-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.625rem;
+    border: 1.5px solid #E5E7EB;
+    background: white;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9375rem;
+    color: #111827;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .ht-input:focus {
+    border-color: #F97316;
+    box-shadow: 0 0 0 3px rgba(249,115,22,0.12);
+  }
+
+  /* ── Logo text ───────────────────────────────────────── */
+  .ht-logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1.125rem;
+    letter-spacing: -0.025em;
+    color: #111827;
+  }
+
+  /* ── BBP Section label (eyebrow) ────────────────────── */
+  .section-eyebrow {
+    display: inline-block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #F97316;
+    margin-bottom: 12px;
+  }
+  /* Pill variant */
+  .section-eyebrow-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 5px 14px;
+    border-radius: 100px;
+    background: rgba(249,115,22,0.1);
+    border: 1px solid rgba(249,115,22,0.25);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #F97316;
+    margin-bottom: 16px;
+  }
+
+  /* ── BBP Stat bar ────────────────────────────────────── */
+  .stat-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    padding: 2rem 2.5rem;
+    background: white;
+    border-top: 1px solid #E5E7EB;
+    border-bottom: 1px solid #E5E7EB;
+    flex-wrap: wrap;
+  }
+  .stat-bar-item {
+    text-align: center;
+  }
+  .stat-bar-value {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 900;
+    font-size: 2rem;
+    line-height: 1;
+    color: #F97316;
+    letter-spacing: -0.03em;
+  }
+  .stat-bar-label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.8125rem;
+    color: #6B7280;
+    font-weight: 500;
+    margin-top: 0.25rem;
+  }
+
+  /* ── BBP Feature icon box ───────────────────────────── */
+  .feature-icon-box {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #F97316, #ea580c);
+    color: white;
+    margin-bottom: 1rem;
+    box-shadow: rgba(249,115,22,0.35) 0px 4px 14px;
+  }
+  /* Dark section icon box */
+  .feature-icon-box-dark {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: rgba(249,115,22,0.15);
+    border: 1px solid rgba(249,115,22,0.3);
+    color: #F97316;
+    margin-bottom: 1rem;
+  }
+
+  /* ── BBP Testimonial card ───────────────────────────── */
+  .testimonial-card {
+    background: white;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .testimonial-card:hover {
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    transform: translateY(-3px);
+    border-color: rgba(249,115,22,0.25);
+  }
+
+  /* ── Dark CTA section (BBP gradient CTA) ───────────── */
+  .dark-cta-section {
+    background: linear-gradient(135deg, #0f1a2e 0%, #1a0a05 100%);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+  .dark-cta-section h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    color: white;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin-bottom: 1rem;
+  }
+  .dark-cta-section p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.125rem;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 2rem;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ── Trust bar (GPS365 style) ────────────────────────── */
+  .trust-bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #4B5563;
+  }
+  .trust-item svg {
+    color: #16A34A;
+    flex-shrink: 0;
+  }
+
+  /* ── BBP top ticker/announcement bar ───────────────── */
+  .announcement-bar {
+    background: #0f1a2e;
+    color: white;
+    text-align: center;
+    padding: 0.5rem 1rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .announcement-bar a {
+    color: #F97316;
+    text-decoration: underline;
+  }
+
+  /* ── Animations ──────────────────────────────────────── */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes tooltipReveal {
+    from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)); }
+    to   { opacity: 1; transform: translate(-50%, -50%); }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes shimmerSweep {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes spinLoader {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes navOrderPulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(34,197,94,0.18), 0 4px 28px rgba(34,197,94,0.6); }
+    50% { box-shadow: 0 0 0 8px rgba(34,197,94,0.28), 0 4px 44px rgba(34,197,94,0.9); }
+  }
+}
+
+/* ============================================================
+   BBP SIDE RAILS — Luxury dual-line page framing
+   Orange + Gold premium treatment
+   Applied via .bbp-page-frame wrapper on Home + DIY + Revenue pages
+   ============================================================ */
+
+.bbp-page-frame {
+  position: relative;
+}
+
+/* Left rail — bright orange line + gold accent line */
+.bbp-page-frame::before {
+  content: "";
+  position: fixed;
+  top: 68px; /* below navbar */
+  left: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(
+    to right,
+    #FF6B00 0px,
+    #FF6B00 2px,
+    transparent 2px,
+    transparent 3px,
+    #D4A017 3px,
+    #D4A017 5px,
+    transparent 5px,
+    transparent 6px
+  );
+  opacity: 0.75;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* Right rail — gold accent line + bright orange line */
+.bbp-page-frame::after {
+  content: "";
+  position: fixed;
+  top: 68px;
+  right: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(
+    to left,
+    #FF6B00 0px,
+    #FF6B00 2px,
+    transparent 2px,
+    transparent 3px,
+    #D4A017 3px,
+    #D4A017 5px,
+    transparent 5px,
+    transparent 6px
+  );
+  opacity: 0.75;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* Bottom framing accent — luxury orange-to-gold gradient band */
+.bbp-bottom-frame {
+  position: relative;
+}
+.bbp-bottom-frame::after {
+  content: "";
+  display: block;
+  height: 4px;
+  background: linear-gradient(
+    to right,
+    #111827 0%,
+    #D4A017 15%,
+    #FF6B00 35%,
+    #FFD700 50%,
+    #FF6B00 65%,
+    #D4A017 85%,
+    #111827 100%
+  );
+  opacity: 0.85;
+}
+
+/* Hide rails on very small screens to avoid clutter */
+@media (max-width: 480px) {
+  .bbp-page-frame::before,
+  .bbp-page-frame::after {
+    display: none;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   Home page mobile grid collapses
+   ----------------------------------------------------------------------
+   The homepage uses hardcoded inline `gridTemplateColumns: "repeat(4, 1fr)"`
+   and `"1fr 1fr"` grids that overflow on phones because each cell holds
+   real content that needs ~250px minimum width. CSS class selectors here
+   override the inline style on screens narrower than 768px so every multi-
+   column grid collapses to a single column. Class targets are set on the
+   relevant elements in Home.tsx: .formula-grid, .formula-breakdown,
+   .proof-grid, .stats-row, .how-grid.
+   ────────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .formula-grid,
+  .formula-breakdown,
+  .proof-grid,
+  .stats-row,
+  .how-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* On medium screens (tablet) keep 2 cols for the four-col grids */
+@media (min-width: 481px) and (max-width: 900px) {
+  .formula-breakdown,
+  .stats-row,
+  .how-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+/* ── Avery AI Prompt Builder — hover animation classes ──────────────────── */
+.avery-mode-card {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.avery-mode-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+}
+.avery-mode-card:active {
+  transform: translateY(-1px);
+}
+
+/* Option pill buttons in Prompt Builder question flow */
+.avery-option-btn {
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+.avery-option-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.25);
+}
+.avery-option-btn:active {
+  transform: translateY(0);
+}
+
+/* Primary CTA buttons in Prompt Builder (orange gradient) */
+.avery-cta-btn {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.avery-cta-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+.avery-cta-btn:active {
+  transform: translateY(0);
+  filter: brightness(1);
+}
+
+/* Secondary / outline buttons in Prompt Builder */
+.avery-secondary-btn {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.avery-secondary-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(249, 115, 22, 0.5) !important;
+  color: white !important;
+  background: rgba(249, 115, 22, 0.08) !important;
+}
+.avery-secondary-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Rope Dividers ─────────────────────────────────────────────────────────── */
+/* Usage: <div className="bbp-rope-divider" /> or "bbp-rope-divider-dark" */
+.bbp-rope-divider {
+  width: 100%;
+  height: 6px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.bbp-rope-divider::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    #1a1a1a 5%,
+    #1a1a1a 20%,
+    #F97316 20%,
+    #F97316 22%,
+    #1a1a1a 22%,
+    #1a1a1a 40%,
+    #F97316 40%,
+    #F97316 42%,
+    #1a1a1a 42%,
+    #1a1a1a 60%,
+    #F97316 60%,
+    #F97316 62%,
+    #1a1a1a 62%,
+    #1a1a1a 80%,
+    #F97316 80%,
+    #F97316 82%,
+    #1a1a1a 82%,
+    #1a1a1a 95%,
+    transparent 100%
+  );
+  opacity: 0.85;
+}
+.bbp-rope-divider::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(249,115,22,0.3) 10%,
+    rgba(249,115,22,0.6) 50%,
+    rgba(249,115,22,0.3) 90%,
+    transparent 100%
+  );
+}
+
+/* Lighter version for use between dark sections */
+.bbp-rope-divider-light {
+  width: 100%;
+  height: 6px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.bbp-rope-divider-light::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(249,115,22,0.4) 5%,
+    rgba(255,255,255,0.15) 20%,
+    rgba(249,115,22,0.6) 40%,
+    rgba(255,255,255,0.15) 60%,
+    rgba(249,115,22,0.6) 80%,
+    rgba(255,255,255,0.15) 95%,
+    transparent 100%
+  );
+}
+.bbp-rope-divider-light::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(249,115,22,0.2) 10%,
+    rgba(249,115,22,0.4) 50%,
+    rgba(249,115,22,0.2) 90%,
+    transparent 100%
+  );
+}
+
+/* ── Premium Power Lever Sliders ─────────────────────────────────── */
+.avery-lever-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 22px 26px 18px;
+  border: 1px solid #e8eaed;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.avery-lever-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #F97316, #fb923c);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.avery-lever-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(249,115,22,0.12), 0 2px 8px rgba(0,0,0,0.06);
+  border-color: rgba(249,115,22,0.25);
+}
+.avery-lever-card:hover::before {
+  opacity: 1;
+}
+.avery-lever-card:focus-within {
+  border-color: rgba(249,115,22,0.4);
+  box-shadow: 0 0 0 3px rgba(249,115,22,0.08), 0 4px 16px rgba(0,0,0,0.08);
+}
+.avery-lever-card:focus-within::before {
+  opacity: 1;
+}
+.avery-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  margin: 10px 0 10px;
+  background: transparent;
+}
+.avery-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #F97316;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px rgba(249,115,22,0.18), 0 2px 8px rgba(249,115,22,0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border: 2px solid #fff;
+}
+.avery-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 5px rgba(249,115,22,0.22), 0 4px 14px rgba(249,115,22,0.5);
+}
+.avery-slider::-webkit-slider-thumb:active {
+  transform: scale(1.3);
+  box-shadow: 0 0 0 7px rgba(249,115,22,0.18), 0 6px 20px rgba(249,115,22,0.55);
+}
+.avery-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #F97316;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px rgba(249,115,22,0.18), 0 2px 8px rgba(249,115,22,0.4);
+  border: 2px solid #fff;
+  transition: transform 0.15s ease;
+}
+.avery-slider::-moz-range-thumb:hover {
+  transform: scale(1.2);
+}
+.avery-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #e5e7eb;
+}
+.avery-lever-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: #F97316;
+  min-width: 40px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  transition: transform 0.12s ease;
+}
